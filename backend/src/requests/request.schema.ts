@@ -1,34 +1,26 @@
 import { z } from "zod";
+import { ServiceCategory } from "../generated/prisma/enums";
 
-export const categorySchema = z.enum(
-  [
-    "HOME_IMPROVEMENT",
-    "IT_SERVICES",
-    "CLEANING",
-    "MOVING_RELOCATION",
-    "PLUMBING",
-    "ELECTRICAL",
-    "OTHER",
-  ],
-  { error: "Please choose a category" },
-);
+// The list of categories comes from schema.prisma, so it is written only once
+export const categorySchema = z.enum(ServiceCategory, {
+  error: "Please choose a category",
+});
 
 export const createRequestSchema = z
   .object({
     title: z
-      .string()
+      .string({ error: "Title is required" }) // missing or not text
       .trim()
-      .min(1, "Title is required")
+      .min(1, "Title is required") // empty or only spaces
       .max(100, "Title cannot exceed 100 characters"),
-      
 
     city: z
-      .string()
+      .string({ error: "City is required" })
       .trim()
       .min(1, "City is required")
       .max(100, "City cannot exceed 100 characters"),
 
-    category: categorySchema, 
+    category: categorySchema,
 
     budget: z
       .number({ error: "Budget must be a number" })
@@ -37,7 +29,7 @@ export const createRequestSchema = z
       .multipleOf(0.01, "Budget can have at most 2 decimal places"),
 
     customCategory: z
-      .string()
+      .string({ error: "Please specify your service category" })
       .trim()
       .max(100, "Custom category cannot exceed 100 characters")
       .optional(),

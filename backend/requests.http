@@ -1,6 +1,73 @@
+# Start the API first: npm run dev
+# Then click "Send Request" above any request below.
 
-###
-POST http://localhost:4000/requests
+@api = http://localhost:4000
+
+### 1. Is the API running? -> 200
+GET {{api}}/health
+
+### 2. All requests, newest first -> 200
+GET {{api}}/requests
+
+### 3. Only plumbing -> 200
+GET {{api}}/requests?category=PLUMBING
+
+### 4. Category with no requests -> 200 and an empty list
+GET {{api}}/requests?category=IT_SERVICES
+
+### 5. Unknown category -> 400
+GET {{api}}/requests?category=PLUMBER
+
+### 6. Valid request, saved in the database -> 201
+POST {{api}}/requests
+Content-Type: application/json
+
+{ "title": "Fix washing machine", "category": "HOME_IMPROVEMENT", "budget": 300.5, "city": "Dubai" }
+
+### 7. Valid "Other" request, saved in the database -> 201
+POST {{api}}/requests
+Content-Type: application/json
+
+{ "title": "Walk my dog", "category": "OTHER", "customCategory": "Pet care", "budget": 100, "city": "Dubai" }
+
+### 8. Empty title and negative budget -> 400 with two errors
+POST {{api}}/requests
 Content-Type: application/json
 
 { "title": "", "category": "ELECTRICAL", "budget": -50, "city": "Dubai" }
+
+### 9. Nothing filled in -> 400 with four errors
+POST {{api}}/requests
+Content-Type: application/json
+
+{}
+
+### 10. Title is only spaces, and "Other" without a custom category -> 400 with two errors
+POST {{api}}/requests
+Content-Type: application/json
+
+{ "title": "   ", "category": "OTHER", "budget": 50, "city": "Dubai" }
+
+### 11. Custom category with a normal category -> 400
+POST {{api}}/requests
+Content-Type: application/json
+
+{ "title": "Fix sink", "category": "PLUMBING", "customCategory": "Pet care", "budget": 50, "city": "Dubai" }
+
+### 12. Budget with 3 decimals -> 400
+POST {{api}}/requests
+Content-Type: application/json
+
+{ "title": "Fix sink", "category": "PLUMBING", "budget": 5.123, "city": "Dubai" }
+
+### 13. Budget sent as text -> 400
+POST {{api}}/requests
+Content-Type: application/json
+
+{ "title": "Fix sink", "category": "PLUMBING", "budget": "300", "city": "Dubai" }
+
+### 14. Broken JSON -> 400
+POST {{api}}/requests
+Content-Type: application/json
+
+{ "title": "Fix sink",
