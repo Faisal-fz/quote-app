@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ServiceCategory {
+  HOME_IMPROVEMENT
+  IT_SERVICES
+  CLEANING
+  MOVING_RELOCATION
+  PLUMBING
+  ELECTRICAL
+  OTHER
+}
+
+model Request {
+  id             Int             @id @default(autoincrement())
+  title          String          @db.VarChar(100)
+  category       ServiceCategory
+  customCategory String?         @db.VarChar(100)
+  budget         Decimal         @db.Decimal(12, 2)
+  city           String          @db.VarChar(100)
+
+  quotes         Quote[]
+
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Quote {
+  id         Int      @id @default(autoincrement())
+  vendorName String   @db.VarChar(100)
+  amount     Decimal  @db.Decimal(12, 2)
+
+  requestId  Int
+  request    Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime @default(now())
+
+  @@index([requestId])
+}

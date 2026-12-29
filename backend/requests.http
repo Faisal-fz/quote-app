@@ -1,0 +1,6 @@
+
+###
+POST http://localhost:4000/requests
+Content-Type: application/json
+
+{ "title": "", "category": "ELECTRICAL", "budget": -50, "city": "Dubai" }

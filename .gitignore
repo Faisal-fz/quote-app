@@ -2,3 +2,5 @@ node_modules
 .env
 .next
 dist
+backend/src/generated
+src/generated
