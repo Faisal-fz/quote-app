@@ -1,5 +1,18 @@
 import { z } from "zod";
 
+export const categorySchema = z.enum(
+  [
+    "HOME_IMPROVEMENT",
+    "IT_SERVICES",
+    "CLEANING",
+    "MOVING_RELOCATION",
+    "PLUMBING",
+    "ELECTRICAL",
+    "OTHER",
+  ],
+  { error: "Please choose a category" },
+);
+
 export const createRequestSchema = z
   .object({
     title: z
@@ -7,6 +20,7 @@ export const createRequestSchema = z
       .trim()
       .min(1, "Title is required")
       .max(100, "Title cannot exceed 100 characters"),
+      
 
     city: z
       .string()
@@ -14,18 +28,7 @@ export const createRequestSchema = z
       .min(1, "City is required")
       .max(100, "City cannot exceed 100 characters"),
 
-    category: z.enum(
-      [
-        "HOME_IMPROVEMENT",
-        "IT_SERVICES",
-        "CLEANING",
-        "MOVING_RELOCATION",
-        "PLUMBING",
-        "ELECTRICAL",
-        "OTHER",
-      ],
-      { error: "Please choose a category" },
-    ),
+    category: categorySchema, 
 
     budget: z
       .number({ error: "Budget must be a number" })
