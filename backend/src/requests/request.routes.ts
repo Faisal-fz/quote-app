@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { prisma } from "../db";
-import { toFieldErrors } from "./fieldErrors";
-import { categorySchema, createRequestSchema } from "./request.schema";
+import { prisma } from "../db.js";
+import { toFieldErrors } from "./fieldErrors.js";
+import { categorySchema, createRequestSchema } from "./request.schema.js";
 
 export const requestRouter = Router();
 

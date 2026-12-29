@@ -1,6 +1,6 @@
 import "dotenv/config";
-import { prisma } from "../src/db";
-import type { Prisma } from "../src/generated/prisma/client";
+import { prisma } from "../src/db.js";
+import type { Prisma } from "../src/generated/prisma/client.js";
 
 type SampleRequest = Prisma.RequestCreateManyInput & {
   quotes: { vendorName: string; amount: number }[];

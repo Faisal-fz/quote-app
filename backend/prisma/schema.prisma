@@ -1,6 +1,9 @@
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
+
+  // Node needs the .js ending in imports, also in the generated files
+  importFileExtension = "js"
 }
 
 datasource db {

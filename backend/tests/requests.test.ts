@@ -1,7 +1,7 @@
 import request from "supertest";
 import { afterAll, beforeEach, expect, test } from "vitest";
-import { app } from "../src/app";
-import { prisma } from "../src/db";
+import { app } from "../src/app.js";
+import { prisma } from "../src/db.js";
 
 beforeEach(async () => {
   await prisma.request.deleteMany(); // also deletes quotes (onDelete: Cascade)

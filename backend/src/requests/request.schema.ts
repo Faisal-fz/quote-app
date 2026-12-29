@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ServiceCategory } from "../generated/prisma/enums";
+import { ServiceCategory } from "../generated/prisma/enums.js";
 
 // The list of categories comes from schema.prisma, so it is written only once
 export const categorySchema = z.enum(ServiceCategory, {

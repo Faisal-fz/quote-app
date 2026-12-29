@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
-import { requestRouter } from "./requests/request.routes";
-import { errorHandler } from "./middleware/errorHandler";
+import { requestRouter } from "./requests/request.routes.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
 export const app = express();
 
@@ -14,3 +14,6 @@ app.get("/health", (_req, res) => {
 
 app.use("/requests", requestRouter);
 app.use(errorHandler);
+
+// Vercel looks for the app in this default export
+export default app;
